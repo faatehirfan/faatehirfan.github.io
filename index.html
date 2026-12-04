@@ -2,16 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fatih Irfan | Software Engineer & Full-Stack Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Fatih Irfan | Aspire Software Engineer</title>
   <meta name="description" content="Portfolio of Fatih Irfan: Final Year Software Engineering student at IIUM specializing in Laravel, Flutter, MySQL, and full-stack applications.">
 
-  <!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono (Preserved) -->
+  <!-- Preconnects for Faster Font & Icon Loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 
@@ -57,7 +63,7 @@
 
   <!-- ==================== FIXED FULL-PAGE BACKGROUND ==================== -->
   <div class="site-bg-layer" aria-hidden="true">
-    <img src="assest/backgroud.jpg" alt="" class="site-bg-img" onerror="this.style.display='none'">
+    <img src="assest/backgroud.webp" alt="" width="1920" height="1277" decoding="async" class="site-bg-img" onerror="this.style.display='none'">
     <div class="site-dark-overlay"></div>
   </div>
 
@@ -66,75 +72,49 @@
 
     <!-- ==================== 01. HOMEPAGE SECTION ==================== -->
     <section class="hero-section" id="home">
-
-      <!-- Subtle Oversized Watermark Behind Foreground -->
-      <div class="hero-watermark" aria-hidden="true">FATIH IRFAN</div>
-
       <div class="container hero-container">
         <div class="hero-grid">
           <!-- Left Column: Intro, Metrics & CTAs -->
           <div class="hero-left">
+            <div class="availability-badge">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span>Available for SWE Internship &bull; Feb &ndash; Aug 2027</span>
+            </div>
+
             <h1 class="hero-title">
-              Building reliable systems from zero to launch.
+              Greetings, I’m <em class="hero-title-italic">Fatih Irfan.</em>
             </h1>
 
             <p class="hero-subtitle">
-              Final Year Computer Science student specializing in Software Engineering. Hands-on with Laravel, Flutter, PHP, and MySQL—focused on clean architecture and practical solutions.
+              I’m a Computer Science undergraduate with a strong interest in <span class="hero-highlight">backend architecture, API design, and relational databases</span>. I recently built full-stack applications with <span class="hero-highlight">Laravel Livewire, REST APIs, and SQLite</span>, and handle end-to-end cloud deployment on <span class="hero-highlight">AWS Lightsail</span>.
+              I’m focused on building scalable systems and looking to join an engineering team where I can contribute to production code and grow as a developer.
             </p>
 
-            <div class="hero-highlights" aria-label="Key academic and certification highlights">
-              <div class="highlight-chip">
-                <strong>3.68</strong>
-                <span>CGPA</span>
-              </div>
-              <div class="highlight-chip">
-                <strong>6×</strong>
-                <span>Dean's List</span>
-              </div>
-              <div class="highlight-chip">
-                <strong>CCNA</strong>
-                <span>Certified</span>
-              </div>
+            <div class="hero-ctas">
+              <a href="assest/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Download Resume
+              </a>
+              <a href="#contact" class="btn-glass">
+                Get in Touch
+              </a>
             </div>
           </div>
 
           <!-- Center Spacer (Allows Centered Hero Image to Breathe on Desktop) -->
           <div class="hero-center-spacer" aria-hidden="true"></div>
 
-          <!-- Right Column: Floating Glass Widget & Core Stack Strip -->
+          <!-- Right Column: Side-by-Side Media Pair -->
           <div class="hero-right">
-            <div class="hero-glass-widget" aria-label="Engineering Focus Slider">
-              <div class="widget-visual-box">
-                <span class="widget-monogram" id="heroWidgetBadge">FI</span>
-              </div>
-
-              <div class="widget-content-box">
-                <div class="widget-top-meta">
-                  <span class="widget-num" id="heroWidgetNum">01</span>
-                  <span class="widget-tag" id="heroWidgetTag">Focus</span>
-                </div>
-                <h2 class="widget-title" id="heroWidgetTitle">Full-Stack Web.</h2>
-                <p class="widget-desc" id="heroWidgetDesc">Laravel MVC, MySQL &amp; Tailwind CSS.</p>
-
-                <div class="widget-controls-row">
-                  <div class="widget-progress-track">
-                    <div class="widget-progress-thumb" id="heroSliderThumb"></div>
-                  </div>
-                  <div class="widget-arrow-group">
-                    <button type="button" class="widget-arrow-btn" id="heroPrevBtn" aria-label="Previous highlight">←</button>
-                    <button type="button" class="widget-arrow-btn" id="heroNextBtn" aria-label="Next highlight">→</button>
-                  </div>
+            <div class="hero-media-pair" aria-label="Portrait and visual showcase">
+              <div class="hero-media-card hero-media-portrait">
+                <img src="assest/HERO.webp" alt="Fatih Irfan" width="1200" height="1600" decoding="async" fetchpriority="high" loading="eager">
+                <div class="hero-media-caption">
+                  <span>Aspire Software Engineer</span>
                 </div>
               </div>
-            </div>
 
-            <div class="hero-stack-preview">
-              <span class="preview-label">Core Stack</span>
-              <div class="preview-items">
-                <span>Laravel</span>
-                <span>Flutter</span>
-                <span>MySQL</span>
-                <span>Tailwind</span>
+              <div class="hero-media-card hero-media-abstract">
+                <img src="assest/BACKGROUND2.webp" alt="" width="676" height="1200" decoding="async" aria-hidden="true" loading="eager">
               </div>
             </div>
           </div>
@@ -146,17 +126,57 @@
     <section class="page-section" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">02 / Project</span>
-          <h2 class="section-title">Selected Works</h2>
-          <p class="section-subtitle">A dedicated space for upcoming published web and mobile applications.</p>
+          <h2 class="section-title">A showcase of <em class="hero-title-italic">ideas</em> explored and <em class="hero-title-italic">projects</em> built.</h2>
         </div>
 
-        <div class="project-soon-card" aria-label="Projects coming soon">
-          <span class="soon-status-pill">Coming Soon</span>
-          <h3 class="soon-heading">Soon</h3>
-          <p class="soon-copy">
-            Published projects are currently being prepared and will be added here once finalized.
-          </p>
+        <div class="projects-list">
+          <!-- Project Item 1 (Duplicate this <article class="project-item"> block to add more projects) -->
+          <article class="project-item">
+            <div class="project-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="project-thumb">
+                <img src="assest/firstprojectimage.png" alt="Job Tracker preview" width="1809" height="899" loading="lazy" decoding="async">
+              </div>
+
+              <div class="project-content">
+                <div class="project-top-row">
+                  <h3 class="project-title">Job Tracker</h3>
+                  <button type="button" class="project-toggle-btn" aria-label="Toggle Job Tracker details" aria-expanded="false">
+                    <span class="toggle-icon-plus" aria-hidden="true"></span>
+                  </button>
+                </div>
+
+                <div class="project-badges" aria-label="Tech stack used">
+                  <span class="project-badge">PHP ^8.3</span>
+                  <span class="project-badge">Laravel 13</span>
+                  <span class="project-badge">SQLite</span>
+                  <span class="project-badge">REST API</span>
+                  <span class="project-badge">Tailwind</span>
+                </div>
+
+                <div class="project-links">
+                  <a href="https://github.com/faatehirfan/job-tracker" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                  <a href="http://job-tracker.fatihirfan.com/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <span>Live</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-body">
+              <div class="project-body-inner">
+                <div class="project-desc-box">
+                  <button type="button" class="project-close-btn" aria-label="Close Job Tracker details">✕</button>
+                  <p class="project-desc">
+                    Job Tracker — Full-Stack Web App &amp; Versioned REST API. A multi-user job application tracker built with Laravel 13, Livewire/Flux UI, and Tailwind CSS to manage companies, salary ranges, and application pipelines (Wishlist → Offer). Features session-based web auth (Laravel Fortify) and token-based API auth (Laravel Sanctum) under /api/v1, strict per-user resource isolation via scoped route model binding, N+1 query prevention, and a GitHub Actions CI pipeline running Pint, Larastan (Level 5), and Pest tests.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -165,74 +185,175 @@
     <section class="page-section" id="tech-stack">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">03 / Tech Stack</span>
-          <h2 class="section-title">Technologies &amp; Tools</h2>
-          <p class="section-subtitle">Languages, frameworks, databases, and developer tools I work with.</p>
+          <h2 class="section-title">The technologies I use with to <em class="hero-title-italic">build</em> and continuously <em class="hero-title-italic">learn.</em></h2>
         </div>
 
-        <div class="stack-bento-grid">
-          <!-- Card 1: Languages -->
-          <article class="stack-card">
-            <div class="stack-card-head">
-              <span class="stack-index">01</span>
-              <h3 class="stack-category">Programming Languages</h3>
-            </div>
-            <div class="stack-pills">
-              <span class="stack-pill highlight">PHP</span>
-              <span class="stack-pill">Java</span>
-              <span class="stack-pill">C++</span>
-              <span class="stack-pill highlight">Dart</span>
-              <span class="stack-pill">JavaScript</span>
-              <span class="stack-pill">SQL</span>
-              <span class="stack-pill">HTML</span>
-              <span class="stack-pill">CSS</span>
-            </div>
-          </article>
+        <div class="marquee-viewport" aria-label="Tech Stack Marquee">
+          <div class="marquee-track">
+            <!-- Group 1 (Primary) -->
+            <div class="marquee-group">
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#FF2D20" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7.5L7.5 5L12 7.5V12.5L7.5 15L3 12.5V7.5Z"/>
+                  <path d="M12 7.5L16.5 5L21 7.5V12.5L16.5 15L12 12.5"/>
+                  <path d="M7.5 15V19.5L12 22L16.5 19.5V15"/>
+                  <path d="M12 12.5V17L16.5 19.5"/>
+                </svg>
+                <span class="marquee-label">Laravel</span>
+              </div>
 
-          <!-- Card 2: Frameworks & UI -->
-          <article class="stack-card">
-            <div class="stack-card-head">
-              <span class="stack-index">02</span>
-              <h3 class="stack-category">Frameworks &amp; UI</h3>
-            </div>
-            <div class="stack-pills">
-              <span class="stack-pill highlight">Laravel</span>
-              <span class="stack-pill highlight">Flutter</span>
-              <span class="stack-pill">Tailwind CSS</span>
-              <span class="stack-pill">Alpine.js</span>
-            </div>
-          </article>
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="12" rx="10" ry="6.2" fill="#777BB4" fill-opacity="0.2" stroke="#8892BF" stroke-width="1.6"/>
+                  <text x="12" y="14.2" text-anchor="middle" fill="#AEB2D5" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">PHP</text>
+                </svg>
+                <span class="marquee-label">PHP</span>
+              </div>
 
-          <!-- Card 3: Databases & Cloud -->
-          <article class="stack-card">
-            <div class="stack-card-head">
-              <span class="stack-index">03</span>
-              <h3 class="stack-category">Databases &amp; Backend</h3>
-            </div>
-            <div class="stack-pills">
-              <span class="stack-pill highlight">MySQL</span>
-              <span class="stack-pill">SQL</span>
-              <span class="stack-pill highlight">Firebase</span>
-              <span class="stack-pill">Firestore</span>
-            </div>
-          </article>
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5.5 17.5L8.2 3.8C8.4 3 9.4 2.8 9.9 3.5L12.2 7.2L15.8 4.4C16.4 3.9 17.3 4.3 17.4 5.1L19 17.5L12.2 21.3L5.5 17.5Z" fill="#FFA000" fill-opacity="0.22" stroke="#FFCA28" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M5.5 17.5L12.2 7.2L19 17.5" stroke="#FFCA28" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">Firebase</span>
+              </div>
 
-          <!-- Card 4: Tools & Networking -->
-          <article class="stack-card">
-            <div class="stack-card-head">
-              <span class="stack-index">04</span>
-              <h3 class="stack-category">Tools &amp; Networking</h3>
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#44A8E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="3"/>
+                  <path d="M5 6V18C5 19.66 8.13 21 12 21C15.87 21 19 19.66 19 18V6"/>
+                  <path d="M5 12C5 13.66 8.13 15 12 15C15.87 15 19 13.66 19 12"/>
+                </svg>
+                <span class="marquee-label">SQLite</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <text x="12" y="12.5" text-anchor="middle" fill="#F5F5F7" font-family="Inter, sans-serif" font-size="7.2" font-weight="700">AWS</text>
+                  <path d="M4.5 15.5C8.5 18.5 15.5 18.5 19.5 15.5" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M17.5 14.8L20 15.4L19 17.8" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">AWS</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14.5 3L5.5 12L8.3 14.8L20 3H14.5Z" fill="#47C5FB" fill-opacity="0.28" stroke="#47C5FB" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M14.5 11.5L9.8 16.2L14.5 21H20L15.3 16.2L20 11.5H14.5Z" fill="#00B0FF" fill-opacity="0.35" stroke="#47C5FB" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">Flutter</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 6C9.33 6 7.67 7.33 7 10C8 8.67 9.17 8.17 10.5 8.5C11.26 8.69 11.8 9.24 12.4 9.85C13.38 10.84 14.5 12 17 12C19.67 12 21.33 10.67 22 8C21 9.33 19.83 9.83 18.5 9.5C17.74 9.31 17.2 8.76 16.6 8.15C15.62 7.16 14.5 6 12 6Z"/>
+                  <path d="M7 12C4.33 12 2.67 13.33 2 16C3 14.67 4.17 14.17 5.5 14.5C6.26 14.69 6.8 15.24 7.4 15.85C8.38 16.84 9.5 18 12 18C14.67 18 16.33 16.67 17 14C16 15.33 14.83 15.83 13.5 15.5C12.74 15.31 12.2 14.76 11.6 14.15C10.62 13.16 9.5 12 7 12Z"/>
+                </svg>
+                <span class="marquee-label">Tailwind CSS</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#F29111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 17C5.5 11 9.5 7 15 7C17.5 7 19.5 8.5 20 11C17.5 10.5 15.5 11 14 12.5C12.5 14 12 16 12.5 18"/>
+                  <circle cx="15.5" cy="9.5" r="0.8" fill="#00758F"/>
+                </svg>
+                <span class="marquee-label">MySQL</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#F05032" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.6 11.3L12.7 3.4C12.3 3 11.7 3 11.3 3.4L3.4 11.3C3 11.7 3 12.3 3.4 12.7L11.3 20.6C11.7 21 12.3 21 12.7 20.6L20.6 12.7C21 12.3 21 11.7 20.6 11.3Z"/>
+                  <circle cx="12" cy="9.5" r="1.3"/>
+                  <circle cx="12" cy="15.5" r="1.3"/>
+                  <circle cx="15.5" cy="12.5" r="1.3"/>
+                  <path d="M12 10.8V14.2M12.9 10.4L14.6 11.7"/>
+                </svg>
+                <span class="marquee-label">Git</span>
+              </div>
             </div>
-            <div class="stack-pills">
-              <span class="stack-pill">Git</span>
-              <span class="stack-pill">GitHub</span>
-              <span class="stack-pill">VS Code</span>
-              <span class="stack-pill">Laragon</span>
-              <span class="stack-pill">HeidiSQL</span>
-              <span class="stack-pill">NetBeans</span>
-              <span class="stack-pill highlight">CCNA Networks</span>
+
+            <!-- Group 2 (Seamless Loop Duplicate) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#FF2D20" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M3 7.5L7.5 5L12 7.5V12.5L7.5 15L3 12.5V7.5Z"/>
+                  <path d="M12 7.5L16.5 5L21 7.5V12.5L16.5 15L12 12.5"/>
+                  <path d="M7.5 15V19.5L12 22L16.5 19.5V15"/>
+                  <path d="M12 12.5V17L16.5 19.5"/>
+                </svg>
+                <span class="marquee-label">Laravel</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none">
+                  <ellipse cx="12" cy="12" rx="10" ry="6.2" fill="#777BB4" fill-opacity="0.2" stroke="#8892BF" stroke-width="1.6"/>
+                  <text x="12" y="14.2" text-anchor="middle" fill="#AEB2D5" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">PHP</text>
+                </svg>
+                <span class="marquee-label">PHP</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M5.5 17.5L8.2 3.8C8.4 3 9.4 2.8 9.9 3.5L12.2 7.2L15.8 4.4C16.4 3.9 17.3 4.3 17.4 5.1L19 17.5L12.2 21.3L5.5 17.5Z" fill="#FFA000" fill-opacity="0.22" stroke="#FFCA28" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M5.5 17.5L12.2 7.2L19 17.5" stroke="#FFCA28" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">Firebase</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#44A8E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="6" rx="7" ry="3"/>
+                  <path d="M5 6V18C5 19.66 8.13 21 12 21C15.87 21 19 19.66 19 18V6"/>
+                  <path d="M5 12C5 13.66 8.13 15 12 15C15.87 15 19 13.66 19 12"/>
+                </svg>
+                <span class="marquee-label">SQLite</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none">
+                  <text x="12" y="12.5" text-anchor="middle" fill="#F5F5F7" font-family="Inter, sans-serif" font-size="7.2" font-weight="700">AWS</text>
+                  <path d="M4.5 15.5C8.5 18.5 15.5 18.5 19.5 15.5" stroke="#FF9900" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M17.5 14.8L20 15.4L19 17.8" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">AWS</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none">
+                  <path d="M14.5 3L5.5 12L8.3 14.8L20 3H14.5Z" fill="#47C5FB" fill-opacity="0.28" stroke="#47C5FB" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M14.5 11.5L9.8 16.2L14.5 21H20L15.3 16.2L20 11.5H14.5Z" fill="#00B0FF" fill-opacity="0.35" stroke="#47C5FB" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="marquee-label">Flutter</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6C9.33 6 7.67 7.33 7 10C8 8.67 9.17 8.17 10.5 8.5C11.26 8.69 11.8 9.24 12.4 9.85C13.38 10.84 14.5 12 17 12C19.67 12 21.33 10.67 22 8C21 9.33 19.83 9.83 18.5 9.5C17.74 9.31 17.2 8.76 16.6 8.15C15.62 7.16 14.5 6 12 6Z"/>
+                  <path d="M7 12C4.33 12 2.67 13.33 2 16C3 14.67 4.17 14.17 5.5 14.5C6.26 14.69 6.8 15.24 7.4 15.85C8.38 16.84 9.5 18 12 18C14.67 18 16.33 16.67 17 14C16 15.33 14.83 15.83 13.5 15.5C12.74 15.31 12.2 14.76 11.6 14.15C10.62 13.16 9.5 12 7 12Z"/>
+                </svg>
+                <span class="marquee-label">Tailwind CSS</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#F29111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17C5.5 11 9.5 7 15 7C17.5 7 19.5 8.5 20 11C17.5 10.5 15.5 11 14 12.5C12.5 14 12 16 12.5 18"/>
+                  <circle cx="15.5" cy="9.5" r="0.8" fill="#00758F"/>
+                </svg>
+                <span class="marquee-label">MySQL</span>
+              </div>
+
+              <div class="marquee-card">
+                <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="#F05032" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.6 11.3L12.7 3.4C12.3 3 11.7 3 11.3 3.4L3.4 11.3C3 11.7 3 12.3 3.4 12.7L11.3 20.6C11.7 21 12.3 21 12.7 20.6L20.6 12.7C21 12.3 21 11.7 20.6 11.3Z"/>
+                  <circle cx="12" cy="9.5" r="1.3"/>
+                  <circle cx="12" cy="15.5" r="1.3"/>
+                  <circle cx="15.5" cy="12.5" r="1.3"/>
+                  <path d="M12 10.8V14.2M12.9 10.4L14.6 11.7"/>
+                </svg>
+                <span class="marquee-label">Git</span>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -241,82 +362,30 @@
     <section class="page-section contact-section" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-badge">04 / Contact</span>
-          <h2 class="section-title">Get In Touch</h2>
-          <p class="section-subtitle">Open to software engineering internships, collaborations, and technical discussions.</p>
+          <h2 class="section-title">I’d be glad to <em class="hero-title-italic">connect</em>, learn, and explore new opportunities.</h2>
         </div>
 
-        <div class="contact-grid">
-          <!-- Email -->
-          <a href="mailto:fathirfnz@gmail.com" class="contact-card">
-            <div class="contact-icon-wrap" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div class="contact-info">
-              <span class="contact-label">Email</span>
-              <span class="contact-value">fathirfnz@gmail.com</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
+        <div class="contact-list">
+          <a href="mailto:fathirfnz@gmail.com" class="contact-row">
+            <span class="contact-row-inner">
+              <i class="fa-solid fa-envelope contact-row-icon" aria-hidden="true"></i>
+              <span>Email</span>
+            </span>
           </a>
 
-          <!-- WhatsApp / Phone -->
-          <a href="https://wa.me/601127367499" target="_blank" rel="noopener" class="contact-card">
-            <div class="contact-icon-wrap" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <div class="contact-info">
-              <span class="contact-label">WhatsApp / Phone</span>
-              <span class="contact-value">011-2736 7499</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
+          <a href="https://github.com/faatehirfan" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row-inner">
+              <i class="fa-brands fa-github contact-row-icon" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </span>
           </a>
 
-          <!-- GitHub -->
-          <a href="https://github.com/faatehirfan" target="_blank" rel="noopener" class="contact-card">
-            <div class="contact-icon-wrap" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </div>
-            <div class="contact-info">
-              <span class="contact-label">GitHub</span>
-              <span class="contact-value">github.com/faatehirfan</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
+          <a href="https://www.linkedin.com/in/fatih-irfan-b49835355/" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row-inner">
+              <i class="fa-brands fa-linkedin contact-row-icon" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </span>
           </a>
-
-          <!-- LinkedIn -->
-          <a href="https://www.linkedin.com/in/fatih-irfan-b49835355/" target="_blank" rel="noopener" class="contact-card">
-            <div class="contact-icon-wrap" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-            </div>
-            <div class="contact-info">
-              <span class="contact-label">LinkedIn</span>
-              <span class="contact-value">Fatih Irfan</span>
-            </div>
-            <span class="contact-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <!-- Location -->
-          <div class="contact-card contact-card-static">
-            <div class="contact-icon-wrap" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div class="contact-info">
-              <span class="contact-label">Location</span>
-              <span class="contact-value">Johor Bahru, Johor, Malaysia</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -336,6 +405,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=29" defer></script>
 </body>
 </html>

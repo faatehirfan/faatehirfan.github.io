@@ -1,13 +1,32 @@
 /**
  * Portfolio Interaction Engine
- * Handles floating navbar scroll-spy, mobile drawer,
- * and Homepage glass widget slider.
+ * Handles sticky navbar scroll state, IntersectionObserver scroll-spy,
+ * mobile drawer, and Tech Stack marquee auto-scroll + drag.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Floating Navbar Active State & Scroll Spy
+  // 1. Navbar Scroll Background (rAF-throttled passive listener) & Scroll Spy (IntersectionObserver)
+  const navWrap = document.querySelector('.floating-nav-wrap');
   const navLinks = document.querySelectorAll('.nav-links .nav-item');
   const trackedSections = document.querySelectorAll('section[id]');
+
+  function updateNavScrollState() {
+    if (navWrap) {
+      navWrap.classList.toggle('scrolled', window.scrollY > 20);
+    }
+  }
+
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateNavScrollState();
+        scrollTicking = false;
+      });
+    }
+  }, { passive: true });
+  updateNavScrollState();
 
   function setActiveNav(sectionId) {
     navLinks.forEach((link) => {
@@ -25,30 +44,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  function onScrollSpy() {
-    const scrollPos = window.scrollY + 180;
-    let currentId = 'home';
-
-    trackedSections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = section.id;
-      }
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveNav(entry.target.id);
+        }
+      });
+    }, {
+      rootMargin: '-35% 0px -45% 0px',
+      threshold: 0
     });
 
-    // Ensure bottom of page highlights Contact
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-      currentId = 'contact';
-    }
-
-    setActiveNav(currentId);
+    trackedSections.forEach((section) => sectionObserver.observe(section));
   }
 
-  window.addEventListener('scroll', onScrollSpy, { passive: true });
-  onScrollSpy();
-
-  // 3. Mobile Drawer Navigation
+  // 2. Mobile Drawer Navigation
   const menuBtn = document.getElementById('menuBtn');
   const closeDrawerBtn = document.getElementById('closeDrawerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -77,53 +88,140 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Homepage Floating Glass Widget Slider
-  const prevSlideBtn = document.getElementById('heroPrevBtn');
-  const nextSlideBtn = document.getElementById('heroNextBtn');
-  const heroSliderThumb = document.getElementById('heroSliderThumb');
-  const heroWidgetNum = document.getElementById('heroWidgetNum');
-  const heroWidgetTag = document.getElementById('heroWidgetTag');
-  const heroWidgetTitle = document.getElementById('heroWidgetTitle');
-  const heroWidgetDesc = document.getElementById('heroWidgetDesc');
+  // 3. Tech Stack Marquee: Cached-width 60fps Auto-Scroll + Mouse/Touch Drag
+  const marqueeViewport = document.querySelector('.marquee-viewport');
+  const marqueeTrack = document.querySelector('.marquee-track');
 
-  const heroSlides = [
-    {
-      num: '01',
-      tag: 'Web',
-      title: 'Full-Stack Web.',
-      desc: 'Laravel MVC, MySQL & Tailwind CSS.',
-      pos: '0%'
-    },
-    {
-      num: '02',
-      tag: 'Mobile',
-      title: 'Cross-Platform Apps.',
-      desc: 'Flutter, Dart & Firebase Firestore.',
-      pos: '33.33%'
-    },
-    {
-      num: '03',
-      tag: 'Systems',
-      title: 'Clean Architecture.',
-      desc: 'Relational DBs, RBAC & CCNA Networks.',
-      pos: '66.66%'
+  if (marqueeViewport && marqueeTrack) {
+    marqueeTrack.style.animation = 'none';
+
+    let halfWidth = marqueeTrack.scrollWidth / 2;
+    let offsetX = 0;
+    let isHovered = false;
+    let isDragging = false;
+    let isInView = true;
+    let startX = 0;
+    let dragStartOffset = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 52;
+
+    function updateHalfWidth() {
+      halfWidth = marqueeTrack.scrollWidth / 2;
+      offsetX = wrapOffset(offsetX);
     }
-  ];
 
-  let currentHeroSlide = 0;
+    function wrapOffset(x) {
+      if (!halfWidth) return x;
+      let wrapped = x % halfWidth;
+      if (wrapped > 0) wrapped -= halfWidth;
+      return wrapped;
+    }
 
-  function updateHeroSlide(idx) {
-    currentHeroSlide = (idx + heroSlides.length) % heroSlides.length;
-    const slide = heroSlides[currentHeroSlide];
-    if (heroWidgetNum) heroWidgetNum.textContent = slide.num;
-    if (heroWidgetTag) heroWidgetTag.textContent = slide.tag;
-    if (heroWidgetTitle) heroWidgetTitle.textContent = slide.title;
-    if (heroWidgetDesc) heroWidgetDesc.textContent = slide.desc;
-    if (heroSliderThumb) heroSliderThumb.style.left = slide.pos;
+    window.addEventListener('resize', updateHalfWidth, { passive: true });
+
+    if ('IntersectionObserver' in window) {
+      const marqueeObserver = new IntersectionObserver((entries) => {
+        isInView = entries[0].isIntersecting;
+        if (isInView) {
+          lastTime = performance.now();
+        }
+      }, { threshold: 0 });
+      marqueeObserver.observe(marqueeViewport);
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (isInView && !isHovered && !isDragging) {
+        offsetX = wrapOffset(offsetX - speedPxPerSec * dt);
+        marqueeTrack.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+
+    marqueeViewport.addEventListener('mouseenter', () => {
+      isHovered = true;
+    });
+
+    marqueeViewport.addEventListener('mouseleave', () => {
+      isHovered = false;
+    });
+
+    marqueeViewport.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      dragStartOffset = offsetX;
+      marqueeViewport.classList.add('is-dragging');
+      marqueeViewport.setPointerCapture(e.pointerId);
+    });
+
+    marqueeViewport.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - startX;
+      offsetX = wrapOffset(dragStartOffset + deltaX);
+      marqueeTrack.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      marqueeViewport.classList.remove('is-dragging');
+      if (e && marqueeViewport.hasPointerCapture(e.pointerId)) {
+        marqueeViewport.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    marqueeViewport.addEventListener('pointerup', endDrag);
+    marqueeViewport.addEventListener('pointercancel', endDrag);
   }
 
-  if (prevSlideBtn && nextSlideBtn) {
-    prevSlideBtn.addEventListener('click', () => updateHeroSlide(currentHeroSlide - 1));
-    nextSlideBtn.addEventListener('click', () => updateHeroSlide(currentHeroSlide + 1));
+  // 4. Expandable Project Accordion (Single-open behavior)
+  const projectItems = document.querySelectorAll('.project-item');
+
+  function setProjectOpen(item, isOpen) {
+    item.classList.toggle('is-open', isOpen);
+    const header = item.querySelector('.project-header');
+    const toggleBtn = item.querySelector('.project-toggle-btn');
+    if (header) header.setAttribute('aria-expanded', String(isOpen));
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
   }
+
+  projectItems.forEach((item) => {
+    const header = item.querySelector('.project-header');
+    const closeBtn = item.querySelector('.project-close-btn');
+    const actionLinks = item.querySelectorAll('.project-link-btn');
+
+    actionLinks.forEach((link) => {
+      link.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    function toggleThisProject() {
+      const willOpen = !item.classList.contains('is-open');
+      projectItems.forEach((other) => {
+        if (other !== item) setProjectOpen(other, false);
+      });
+      setProjectOpen(item, willOpen);
+    }
+
+    if (header) {
+      header.addEventListener('click', toggleThisProject);
+      header.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleThisProject();
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setProjectOpen(item, false);
+      });
+    }
+  });
 });
