@@ -1246,7 +1246,6 @@ button {
   .hero-right {
     align-items: flex-start;
   }
-}
 
   .project-header {
     grid-template-columns: minmax(240px, 0.85fr) 1fr;
