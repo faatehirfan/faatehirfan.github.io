@@ -179,49 +179,105 @@ document.addEventListener('DOMContentLoaded', () => {
     marqueeViewport.addEventListener('pointercancel', endDrag);
   }
 
-  // 4. Expandable Project Accordion (Single-open behavior)
+  // 4. Project Detail Slide-Over Drawer
   const projectItems = document.querySelectorAll('.project-item');
+  const drawer = document.getElementById('projectDrawer');
+  const drawerBackdrop = document.getElementById('projectDrawerBackdrop');
+  const drawerCloseBtn = document.getElementById('projectDrawerClose');
+  const drawerCaption = document.getElementById('drawerCaption');
+  const drawerTitle = document.getElementById('drawerTitle');
+  const drawerContent = document.getElementById('drawerContent');
+  const drawerFooter = drawer ? drawer.querySelector('.project-drawer-footer') : null;
+  const drawerLiveBtn = document.getElementById('drawerLiveBtn');
+  const drawerGithubBtn = document.getElementById('drawerGithubBtn');
+  let lastTrigger = null;
 
-  function setProjectOpen(item, isOpen) {
-    item.classList.toggle('is-open', isOpen);
-    const header = item.querySelector('.project-header');
-    const toggleBtn = item.querySelector('.project-toggle-btn');
-    if (header) header.setAttribute('aria-expanded', String(isOpen));
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(isOpen));
+  function openProjectDrawer(item, trigger) {
+    if (!drawer || !drawerBackdrop) return;
+    const source = item.querySelector('.project-detail-source');
+    if (source) {
+      const captionEl = source.querySelector('.detail-caption');
+      const titleEl = source.querySelector('.detail-title');
+      const paragraphsEl = source.querySelector('.detail-paragraphs');
+      const liveLinkEl = source.querySelector('.detail-live-link');
+      const githubLinkEl = source.querySelector('.detail-github-link');
+
+      if (drawerCaption) drawerCaption.textContent = captionEl ? captionEl.textContent : 'PERSONAL PROJECT';
+      if (drawerTitle) drawerTitle.textContent = titleEl ? titleEl.textContent : '';
+      if (drawerContent) drawerContent.innerHTML = paragraphsEl ? paragraphsEl.innerHTML : '';
+
+      const liveHref = liveLinkEl ? liveLinkEl.getAttribute('href') : '';
+      const githubHref = githubLinkEl ? githubLinkEl.getAttribute('href') : '';
+
+      if (drawerLiveBtn) {
+        drawerLiveBtn.style.display = liveHref ? '' : 'none';
+        if (liveHref) drawerLiveBtn.setAttribute('href', liveHref);
+      }
+
+      if (drawerGithubBtn) {
+        drawerGithubBtn.style.display = githubHref ? '' : 'none';
+        if (githubHref) drawerGithubBtn.setAttribute('href', githubHref);
+      }
+
+      if (drawerFooter) {
+        drawerFooter.style.display = (liveHref || githubHref) ? '' : 'none';
+      }
+    }
+
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      if (navWrap) navWrap.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    lastTrigger = trigger || null;
+    if (lastTrigger) lastTrigger.setAttribute('aria-expanded', 'true');
+    drawerBackdrop.classList.add('is-open');
+    drawerBackdrop.setAttribute('aria-hidden', 'false');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (drawerCloseBtn) drawerCloseBtn.focus({ preventScroll: true });
+  }
+
+  function closeProjectDrawer() {
+    if (!drawer || !drawerBackdrop || !drawer.classList.contains('is-open')) return;
+    drawerBackdrop.classList.remove('is-open');
+    drawerBackdrop.setAttribute('aria-hidden', 'true');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    if (navWrap) navWrap.style.paddingRight = '';
+    if (lastTrigger) {
+      lastTrigger.setAttribute('aria-expanded', 'false');
+      lastTrigger.focus({ preventScroll: true });
+      lastTrigger = null;
+    }
   }
 
   projectItems.forEach((item) => {
     const header = item.querySelector('.project-header');
-    const closeBtn = item.querySelector('.project-close-btn');
-    const actionLinks = item.querySelectorAll('.project-link-btn');
-
-    actionLinks.forEach((link) => {
-      link.addEventListener('click', (e) => e.stopPropagation());
-    });
-
-    function toggleThisProject() {
-      const willOpen = !item.classList.contains('is-open');
-      projectItems.forEach((other) => {
-        if (other !== item) setProjectOpen(other, false);
-      });
-      setProjectOpen(item, willOpen);
-    }
-
     if (header) {
-      header.addEventListener('click', toggleThisProject);
+      header.addEventListener('click', () => openProjectDrawer(item, header));
       header.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          toggleThisProject();
+          openProjectDrawer(item, header);
         }
       });
     }
+  });
 
-    if (closeBtn) {
-      closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setProjectOpen(item, false);
-      });
+  if (drawerCloseBtn) {
+    drawerCloseBtn.addEventListener('click', closeProjectDrawer);
+  }
+  if (drawerBackdrop) {
+    drawerBackdrop.addEventListener('click', closeProjectDrawer);
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && drawer && drawer.classList.contains('is-open')) {
+      closeProjectDrawer();
     }
   });
 });

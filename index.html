@@ -17,7 +17,7 @@
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
@@ -91,7 +91,7 @@
             </p>
 
             <div class="hero-ctas">
-              <a href="assest/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <a href="assest/Fatih_Irfan_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Download Resume
               </a>
               <a href="#contact" class="btn-glass">
@@ -134,46 +134,93 @@
           <article class="project-item">
             <div class="project-header" role="button" tabindex="0" aria-expanded="false">
               <div class="project-thumb">
-                <img src="assest/firstprojectimage.png" alt="Job Tracker preview" width="1809" height="899" loading="lazy" decoding="async">
+                <img src="assest/applications-index.png" alt="Job Tracker preview" width="1809" height="899" loading="lazy" decoding="async">
               </div>
 
               <div class="project-content">
                 <div class="project-top-row">
                   <h3 class="project-title">Job Tracker</h3>
-                  <button type="button" class="project-toggle-btn" aria-label="Toggle Job Tracker details" aria-expanded="false">
-                    <span class="toggle-icon-plus" aria-hidden="true"></span>
-                  </button>
+                  <span class="project-live-badge">
+                    <span class="availability-dot" aria-hidden="true"></span>
+                    <span>LIVE</span>
+                  </span>
                 </div>
+                <p class="project-category">FULL STACK WEB APPLICATION</p>
+                <p class="project-summary">A job application management platform featuring a recruitment pipeline, status history and a versioned REST API.</p>
 
                 <div class="project-badges" aria-label="Tech stack used">
-                  <span class="project-badge">PHP ^8.3</span>
-                  <span class="project-badge">Laravel 13</span>
-                  <span class="project-badge">SQLite</span>
-                  <span class="project-badge">REST API</span>
-                  <span class="project-badge">Tailwind</span>
+                  <span class="project-badge">Laravel</span>
+                  <span class="project-badge">PHP</span>
+                  <span class="project-badge">MySQL</span>
+                  <span class="project-badge">AWS Lightsail</span>
                 </div>
 
-                <div class="project-links">
-                  <a href="https://github.com/faatehirfan/job-tracker" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                    <i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span>GitHub</span>
-                  </a>
-                  <a href="http://job-tracker.fatihirfan.com/" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    <span>Live</span>
-                  </a>
-                </div>
+                <span class="project-view-details" aria-hidden="true">
+                  <span>View Project Details</span>
+                  <svg class="project-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </span>
               </div>
             </div>
 
-            <div class="project-body">
-              <div class="project-body-inner">
-                <div class="project-desc-box">
-                  <button type="button" class="project-close-btn" aria-label="Close Job Tracker details">✕</button>
-                  <p class="project-desc">
-                    Job Tracker — Full-Stack Web App &amp; Versioned REST API. A multi-user job application tracker built with Laravel 13, Livewire/Flux UI, and Tailwind CSS to manage companies, salary ranges, and application pipelines (Wishlist → Offer). Features session-based web auth (Laravel Fortify) and token-based API auth (Laravel Sanctum) under /api/v1, strict per-user resource isolation via scoped route model binding, N+1 query prevention, and a GitHub Actions CI pipeline running Pint, Larastan (Level 5), and Pest tests.
-                  </p>
+            <div class="project-detail-source" hidden>
+              <span class="detail-caption">PERSONAL PROJECT</span>
+              <h3 class="detail-title">Job Application &amp; Pipeline Tracker</h3>
+              <div class="detail-paragraphs">
+                <p>Keeping track of multiple job applications can become difficult when information is scattered across spreadsheets, bookmarks and personal notes. Job seekers may struggle to monitor application progress, remember important details and maintain an organised overview of their recruitment activities.</p>
+                <p>Job Tracker provides a centralised workspace where users can manage job opportunities, organise company information and track each application's progress through a structured recruitment pipeline.</p>
+                <p>It also maintains a history of application status changes, allowing users to review how each opportunity progresses throughout the recruitment process.</p>
+              </div>
+              <a class="detail-live-link" href="http://job-tracker.fatihirfan.com/"></a>
+              <a class="detail-github-link" href="https://github.com/faatehirfan/job-tracker"></a>
+            </div>
+          </article>
+
+          <!-- Project Item 2 -->
+          <article class="project-item">
+            <div class="project-header" role="button" tabindex="0" aria-expanded="false">
+              <div class="project-thumb">
+                <img src="assest/tms.png" alt="EDC Activity &amp; Training Management System preview" loading="lazy" decoding="async">
+              </div>
+
+              <div class="project-content">
+                <div class="project-top-row">
+                  <h3 class="project-title">EDC Activity &amp; Training Management System</h3>
+                  <span class="project-status-badge project-shipped-badge">
+                    <span class="status-dot-grey" aria-hidden="true"></span>
+                    <span>SHIPPED</span>
+                  </span>
                 </div>
+                <p class="project-category">FULL STACK WEB APPLICATION</p>
+                <p class="project-summary">A centralised web-based management system developed for IIUM's Entrepreneurship Development Centre (EDC), streamlining event registration, attendance tracking, participant management, and administrative reporting.</p>
+
+                <div class="project-badges" aria-label="Tech stack used">
+                  <span class="project-badge">PHP</span>
+                  <span class="project-badge">Laravel</span>
+                  <span class="project-badge">Tailwind CSS</span>
+                  <span class="project-badge">MySQL</span>
+                  <span class="project-badge">Alpine.js</span>
+                  <span class="project-badge">AWS Lightsail</span>
+                </div>
+
+                <span class="project-view-details" aria-hidden="true">
+                  <span>View Project Details</span>
+                  <svg class="project-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7"/>
+                    <path d="M7 7h10v10"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="project-detail-source" hidden>
+              <span class="detail-caption">FINAL YEAR PROJECT</span>
+              <h3 class="detail-title">EDC Activity &amp; Training Management System</h3>
+              <div class="detail-paragraphs">
+                <p>IIUM's Entrepreneurship Development Centre (EDC) relied on disconnected tools such as whiteboards, spreadsheets, and messaging applications to manage its workshops. This approach limited administrative functions.</p>
+                <p>Developed a centralised web-based management system that integrates event scheduling, public participant registration, QR-based attendance tracking, automated email reminders, post-event feedback collection, and reporting into a single platform. The system also provides role-based access control for EDC administrators and staff, alongside integrated IIUM academic calendar to support more organised event planning and administration.</p>
               </div>
             </div>
           </article>
@@ -405,6 +452,41 @@
     </div>
   </footer>
 
-  <script src="script.js?v=29" defer></script>
+  <!-- ==================== PROJECT DETAIL SIDE DRAWER ==================== -->
+  <div class="project-drawer-backdrop" id="projectDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="project-drawer" id="projectDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="project-drawer-header">
+      <button type="button" class="project-drawer-back-btn" id="projectDrawerClose" aria-label="Back to projects">
+        <svg class="drawer-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>BACK</span>
+      </button>
+      <span class="project-drawer-caption" id="drawerCaption">PERSONAL PROJECT</span>
+    </div>
+
+    <div class="project-drawer-body">
+      <h2 class="project-drawer-title" id="drawerTitle"></h2>
+      <div class="project-drawer-divider" aria-hidden="true"></div>
+      <div class="project-drawer-content" id="drawerContent"></div>
+    </div>
+
+    <div class="project-drawer-footer">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary drawer-btn-live" id="drawerLiveBtn">
+        <span>Live Project</span>
+        <svg class="drawer-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7"/>
+          <path d="M7 7h10v10"/>
+        </svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-glass drawer-btn-github" id="drawerGithubBtn">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="script.js?v=32" defer></script>
 </body>
 </html>
